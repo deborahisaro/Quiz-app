@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #2196f3;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1976d2;
+    }
+
+    .score {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-box">
+    <h2 id="question">Question will appear here</h2>
+    <div>
+      <button id="option0" onclick="checkAnswer(0)"></button>
+      <button id="option1" onclick="checkAnswer(1)"></button>
+      <button id="option2" onclick="checkAnswer(2)"></button>
+      <button id="option3" onclick="checkAnswer(3)"></button>
+    </div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What is the capital of Rwanda?",
+        options: ["Kigali", "Nairobi", "Kampala", "Dar es Salaam"],
+        answer: 0
+      },
+      {
+        question: "Which language is primarily spoken in Rwanda?",
+        options: ["French", "Kinyarwanda", "Swahili", "English"],
+        answer: 1
+      },
+      {
+        question: "2 + 2 * 2 = ?",
+        options: ["6", "8", "4", "10"],
+        answer: 0
+      },
+      {
+        question: "Which planet is known as the Red Planet?",
+        options: ["Earth", "Mars", "Jupiter", "Venus"],
+        answer: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      if (currentQuestion < quizData.length) {
+        document.getElementById("question").innerText = quizData[currentQuestion].question;
+        for (let i = 0; i < 4; i++) {
+          document.getElementById("option" + i).innerText = quizData[currentQuestion].options[i];
+        }
+        document.getElementById("score").innerText = `Score: ${score}`;
+      } else {
+        document.getElementById("question").innerText = "Quiz Completed!";
+        document.querySelectorAll("button").forEach(btn => btn.style.display = "none");
+        document.getElementById("score").innerText = `Final Score: ${score} / ${quizData.length}`;
+      }
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quizData[currentQuestion].answer) {
+        score++;
+      }
+      currentQuestion++;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
